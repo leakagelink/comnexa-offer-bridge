@@ -93,5 +93,11 @@ function Index() {
       <section className="final-section" aria-labelledby="final-title"><div className="page-width" data-reveal><div className="eyebrow justify-center"><Sparkles size={16} /> YOUR NEXT REQUEST STARTS HERE</div><h2 className="section-heading" id="final-title">Start with 1,000,000 tokens <span className="text-primary">+ ₹10.</span></h2><p>Confirm your email. No card to claim. No subscription starts.</p><ClaimLink /></div></section>
     </main>
     <footer className="site-footer page-width"><div className="footer-top"><Brand /><a href="mailto:support@comnexaapi.com" className="text-link">support@comnexaapi.com</a></div><div className="footer-bottom"><span>© 2026 Comnexa API</span><nav className="footer-links" aria-label="Legal">{[{ name: "Privacy", path: "privacy" }, { name: "Terms", path: "terms" }, { name: "Data deletion", path: "data-deletion" }].map(link => <a className="text-link" key={link.path} href={`https://comnexaapi.com/${link.path}`}>{link.name}</a>)}</nav></div></footer>
+    <aside className="bottom-offer-bar" aria-label="Signup offer">
+      <div className="bottom-offer-inner page-width">
+        <div className="bottom-offer-copy"><div className="bottom-offer-icon"><Sparkles size={23} aria-hidden="true" /></div><div><p className="bottom-offer-title">1,000,000 tokens <span>+ ₹10 SMS credit</span></p><p className="bottom-offer-detail">After email confirmation <span>· No card to claim</span></p></div></div>
+        <div className="bottom-offer-action"><span className="bottom-offer-note"><ShieldCheck size={17} aria-hidden="true" /> No subscription</span><ClaimLink className="bottom-claim" /></div>
+      </div>
+    </aside>
   </>;
 }
