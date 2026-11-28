@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, Check, CheckCheck, ChevronRight, Code2, Info, Layers2, MailCheck, MessageSquare, ShieldCheck, Sparkles, Wallet, X } from "lucide-react";
+import { ArrowRight, Check, CheckCheck, ChevronRight, Code2, Info, Layers2, MailCheck, MessageSquare, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import { DemoClaimAlert } from "@/components/demo-claim-alert";
 import { Button } from "@/components/ui/button";
 import { usePageReveal } from "@/hooks/use-page-reveal";
 import { claimUrl, confirmationOffer, depositTotal, faq, models, offer, smsPrices, smsTerms, tokenOffer, walletOffer } from "@/lib/offer";
@@ -60,7 +60,6 @@ const benefits = [
 
 function Index() {
   usePageReveal();
-  const [showClaimReminder, setShowClaimReminder] = useState(true);
   const deposit = depositTotal(offer.minimumDeposit);
   return <>
     <header className="site-header"><div className="page-width header-inner"><Brand /><nav className="header-nav" aria-label="Main navigation"><a className="text-link" href="https://comnexaapi.com/pricing">Pricing</a><ClaimLink className="header-claim" /></nav></div></header>
@@ -96,7 +95,7 @@ function Index() {
     </main>
     <footer className="site-footer page-width"><div className="footer-top"><Brand /><a href="mailto:support@comnexaapi.com" className="text-link">support@comnexaapi.com</a></div><div className="footer-bottom"><span>© 2026 Comnexa API</span><nav className="footer-links" aria-label="Legal">{[{ name: "Privacy", path: "privacy" }, { name: "Terms", path: "terms" }, { name: "Data deletion", path: "data-deletion" }].map(link => <a className="text-link" key={link.path} href={`https://comnexaapi.com/${link.path}`}>{link.name}</a>)}</nav></div></footer>
     <aside className="bottom-offer-bar" aria-label="Signup offer">
-      {showClaimReminder && <div className="claim-reminder" role="status"><div className="page-width claim-reminder-inner"><MailCheck size={22} className="claim-reminder-icon" aria-hidden="true" /><div><p className="claim-reminder-title">Ready to claim your signup offer?</p><p className="claim-reminder-text">Confirm your signup email to receive 1,000,000 tokens and ₹10 SMS wallet credit.</p></div><Button variant="ghost" size="icon" className="claim-reminder-close" aria-label="Dismiss claim reminder" title="Dismiss reminder" onClick={() => setShowClaimReminder(false)}><X aria-hidden="true" /></Button></div></div>}
+      <DemoClaimAlert />
       <div className="bottom-offer-inner page-width">
         <div className="bottom-offer-copy"><div className="bottom-offer-icon"><Sparkles size={23} aria-hidden="true" /></div><div><p className="bottom-offer-title">1,000,000 tokens <span>+ ₹10 SMS credit</span></p><p className="bottom-offer-detail">After email confirmation <span>· No card to claim</span></p></div></div>
         <div className="bottom-offer-action"><span className="bottom-offer-note"><ShieldCheck size={17} aria-hidden="true" /> No subscription</span><ClaimLink className="bottom-claim" /></div>

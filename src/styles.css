@@ -333,17 +333,27 @@ a.hero-claim:hover svg, .header-claim:hover svg, .final-section a[href$="setting
 .bottom-offer-note svg { color: var(--workflow-accent); }
 .bottom-claim { flex-shrink: 0; transition: transform .2s, box-shadow .2s; }
 .bottom-claim:hover { transform: translateY(-2px); box-shadow: var(--claim-shadow); }
-.claim-reminder { background: var(--surface-blue); color: var(--foreground); border-top: 3px solid var(--primary); border-bottom: 1px solid var(--border); animation: enter-up .4s ease-out both; }
-.claim-reminder-inner { display: flex; align-items: center; gap: 14px; padding-block: 16px; }
-.claim-reminder-icon { flex-shrink: 0; color: var(--primary); }
-.claim-reminder-title { margin: 0 0 3px; font-size: 16px; font-weight: 650; }
-.claim-reminder-text { margin: 0; font-size: 16px; line-height: 1.5; }
-.claim-reminder-close { margin-left: auto; flex-shrink: 0; }
-body:has(.claim-reminder) .site-footer { padding-bottom: calc(170px + var(--bottom-bar-height) + env(safe-area-inset-bottom, 0px)); }
+.demo-claim-alert { background: var(--background); color: var(--foreground); border-top: 3px solid var(--success); border-bottom: 1px solid var(--border); }
+.demo-claim-inner { display: flex; align-items: center; gap: 15px; padding-block: 16px; }
+.demo-avatar { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; background: var(--surface-mint); color: var(--success); font-weight: 700; border-radius: 50%; }
+.demo-avatar > span { position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 17px; height: 17px; background: var(--success); color: var(--primary-foreground); border-radius: 50%; border: 2px solid var(--background); }
+.demo-claim-copy { flex: 1; min-width: 0; animation: enter-up .35s ease-out both; }
+.demo-claim-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; }
+.demo-label { color: var(--primary); font-family: var(--font-mono); font-size: 11px; }
+.demo-claim-message { margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
+.demo-disclaimer { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+.demo-controls { display: flex; align-items: center; gap: 2px; }
+.demo-position { font-size: 12px; font-family: var(--font-mono); color: var(--muted-foreground); }
+.demo-dismiss { flex-shrink: 0; }
+body:has(.demo-claim-alert) .site-footer { padding-bottom: calc(240px + var(--bottom-bar-height) + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 760px) {
-  .claim-reminder-inner { align-items: flex-start; gap: 10px; padding-block: 12px; }
-  .claim-reminder-icon { display: none; }
-  .claim-reminder-close { width: 28px; height: 28px; }
+  .demo-claim-inner { position: relative; align-items: flex-start; gap: 10px; padding-block: 12px 42px; }
+  .demo-avatar { width: 32px; height: 32px; font-size: 13px; }
+  .demo-dismiss { width: 26px; height: 26px; }
+  .demo-controls { position: absolute; bottom: 4px; right: 0; }
+  .demo-controls button { width: 28px; height: 28px; }
+  .demo-claim-message { font-size: 14px; }
+  .demo-disclaimer { font-size: 13px; }
 }
 @media (max-width: 760px) {
   :root { --bottom-bar-height: 98px; }

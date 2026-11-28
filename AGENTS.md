@@ -35,3 +35,4 @@ use the editor.
 - Keep illustration styles and semantic visual tokens in the global stylesheet; the OTP phone is a self-contained CSS illustration without external media dependencies.
 - Use progressive IntersectionObserver reveals and CSS motion with reduced-motion fallbacks; server-rendered page content stays visible without JavaScript.
 - Use native details for FAQ disclosure and the shared FAQ entries for JSON-LD; search metadata must self-reference the deployed page rather than the external account service.
+- Keep mock claim notifications isolated from real activity, visibly labeled as fictional demos, with dismissal and reduced-motion-aware rotation; do not imply verified customer events from local sample data.
