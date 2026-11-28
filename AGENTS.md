@@ -33,3 +33,5 @@ use the editor.
 - Keep the public offer as a single index route with normal external claim links; account signup and credit issuance happen on the existing service, not in this app.
 - Define offer amounts, prices, multipliers, shared terms, and FAQ entries in a browser-safe offer module so page content, structured data, and rule tests share one source.
 - Keep illustration styles and semantic visual tokens in the global stylesheet; the OTP phone is a self-contained CSS illustration without external media dependencies.
+- Use progressive IntersectionObserver reveals and CSS motion with reduced-motion fallbacks; server-rendered page content stays visible without JavaScript.
+- Use native details for FAQ disclosure and the shared FAQ entries for JSON-LD; search metadata must self-reference the deployed page rather than the external account service.
