@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the public offer as a single index route with normal external claim links; account signup and credit issuance happen on the existing service, not in this app.
+- Define offer amounts, prices, multipliers, shared terms, and FAQ entries in a browser-safe offer module so page content, structured data, and rule tests share one source.
+- Keep illustration styles and semantic visual tokens in the global stylesheet; the OTP phone is a self-contained CSS illustration without external media dependencies.
